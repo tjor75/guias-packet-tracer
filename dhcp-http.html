@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"></head>
+<body>
+<button onclick="history.back()">&larr; Volver</button>
+<h1>Guia para configurar DHCP + HTTP</h1>
+<p>En esta gu&iacute;a, aprender&aacute; a configurar un servidor DHCP y un servidor HTTP en Cisco Packet Tracer. Siga los pasos a continuaci&oacute;n para completar la configuraci&oacute;n:</p>
+<div>
+<h2>&Iacute;ndice</h2>
+<ul>
+    <li><a href="#configuracion-basica">Configuraci&oacute;n b&aacute;sica de la red</a></li>
+    <li><a href="#configuracion-servidor-1">Servidor 1 (DHCP + DNS)</a></li>
+    <li><a href="#configuracion-servidor-2">Servidor 2 (HTTP)</a></li>
+    <li><a href="#configuracion-pcs">PCs</a></li>
+</ul>
+</div>
+<div>
+<h2>Proceso</h2>
+<ol>
+<div id="configuracion-basica">
+    <h3>Configuraci&oacute;n b&aacute;sica de la red</h3>
+    <li><div>
+        <h4>Configure la topolog&iacute;a y defina la estrat&eacute;gia de direcciones IP.</h4>
+        <p>Antes de comenzar, planifique la topolog&iacute;a de red y las direcciones IP que utilizar&aacute;.</p>
+        <ul>
+            <li>Seleccione la m&aacute;scara. En este caso, porque se trata de una red peque&ntilde;a, se usar&aacute; 255.255.255.0 .</li>
+            <li>
+                Decida qu&eacute; direcciones IP asignar&aacute; a cada dispositivo y aseg&uacute;rese de que est&eacute;n dentro del mismo rango de red. Deberemos reservar direcciones para:
+                <ul>
+                <li>Direcci&oacute;n de red (primera de la red)</li>
+                <li>Puerta de enlace (Gateway) predeterminada (suele ser la segunda de la red).</li>
+                <li>Servidor 1 (DHCP + DNS).</li>
+                <li>Servidor 2 (HTTP).</li>
+                <li>Un rango para establecer un pool de direcciones para el <a href="#configuracion-servidor-1">servicio DHCP</a>.</li>
+                <li>Broadcast (&uacute;ltima de la red).</li>
+                </ul>
+                <p><i>Nota: Se recomienda guardar las direcciones en una nota para mantener el orden.</i></p>
+            </li>
+        </ul>
+        <p>
+            Luego, cree dos servidores: una o m&aacute;s computadoras y un switch en el espacio de trabajo.
+            <br>Conecte los dispositivos imitando la topolog&iacute;a de estrella en la imagen de referencia.
+        </p>
+        <img src="dhcp-http--img-step01.png" alt="Paso 1">
+    </div></li>
+</div>
+<div id="configuracion-servidor-1">
+    <h3>Servidor 1 (DHCP + DNS)</h3>
+    <li><div>
+        <h4>Configure la puerta de enlace del servidor 1</h4>
+        <p>En la pesta&ntilde;a <b>"Config"</b> &rarr; <b>"Settings"</b>, seleccione <b>"Static"</b> en "Gateway/DNS IPv4" y escriba una direcci&oacute;n IP v&aacute;lida en el campo Default Gateway. Se recomienda que sea la "1" de su red. Por ej.: 192.168.1.1 .</p>
+        <img src="dhcp-http--img-step02.png" alt="Paso 2">
+    </div></li>
+    <li><div>
+        <h4>Configure la interfaz del servidor 1</h4>
+        <p>En la pesta&ntilde;a <b>"Config"</b> &rarr; <b>"INTERFACE"</b> &rarr; <b>"FastEthernet0"</b>, seleccione <b>"Static"</b> e ingrese la direcci&oacute;n IP correspondiente al servidor.</p>
+        <p>Esta IP ser&aacute; utilizada como servidor DHCP y/o HTTP seg&uacute;n la configuraci&oacute;n posterior.</p>
+        <img src="dhcp-http--img-step03.png" alt="Paso 3">
+    </div></li>
+    <li><div>
+        <h4>Configure el servicio DHCP</h4>
+        <p>En "Services" elija "DHCP" en el men&uacute; desplegable. Para asignar direcciones IP autom&aacute;ticamente a las computadoras de la red haga lo siguiente:</p>
+        <ol>
+            <li>Seleccione el pool de direcciones IP preexistente.</li>
+            <li>Establezca el <b>"Default Gateway"</b> (Puerta de enlace predeterminada).</li>
+            <li>Establezca el <b>"DNS Server"</b> (Servidor DNS) a la direcci&oacute;n IP del servidor mismo servidor.</li>
+            <li>
+                Establezca el <b>"Starting IP Address"</b> (Direcci&oacute;n IP inicial) a la primera direcci&oacute;n IP libre dentro del rango a repartir.
+                <br><i>Nota: La "Subnet Mask" (M&aacute;scara de subred) se deduce autom&aacute;ticamente seg&uacute;n su red.</i>
+            </li>
+            <li>
+                Establezca el <b>"Maximum Number of Users"</b> (N&uacute;mero m&aacute;ximo de usuarios). Es la cantidad de hosts y establece la cantidad de direcciones disponibles.
+                <br><i>Nota: Recuerde que la &uacute;ltima direcci&oacute;n de una red siempre est&aacute; destinada a broadcast.</i>
+            </li>
+            <li>Guarde los cambios haciendo clic en "Save".</li>
+            <li>Haga clic en "ON" para habilitar el servicio DHCP.</li>
+        </ol>
+        <img src="dhcp-http--img-step04.png" alt="Paso 4">
+    </div></li>
+    <li><div>
+        <h4>Configure el servicio DNS</h4>
+        <p>En la pesta&ntilde;a <b>"Config"</b> &rarr; <b>"Settings"</b>, seleccione <b>"Static"</b> en "Gateway/DNS IPv4".</p>
+        <p>Complete los campos de la siguiente manera:</p>
+        <ul>
+            <li><b>Default Gateway:</b> Ingrese la puerta de enlace de la red (ej.: 192.168.1.1).</li>
+            <li><b>DNS Server:</b> Ingrese la direcci&oacute;n IP del servidor DNS (en este caso, la del propio servidor HTTP/DNS, ej.: 192.168.1.2).</li>
+        </ul>
+        <p>Este paso asegura que las computadoras puedan resolver nombres de dominio correctamente dentro de la red.</p>
+        <img src="dhcp-http--img-step05.png" alt="Paso 5">
+    </div></li>
+</div>
+<div id="configuracion-servidor-2">
+    <h3>Servidor 2 (HTTP)</h3>
+    <li><div>
+        <h4>Configure la interfaz de red del servidor 2</h4>
+        <p>En la pesta&ntilde;a <b>"Config"</b> &rarr; <b>"FastEthernet0"</b>, seleccione <b>"Static"</b> en la secci&oacute;n "IP Configuration".</p>
+        <p>Complete los campos de la siguiente manera:
+        <ul>
+            <li><b>IPv4 Address:</b> Asigne una direcci&oacute;n IP v&aacute;lida dentro de su red (ej.: 192.168.1.3).</li>
+            <li><b>Subnet Mask:</b> Debe coincidir con la m&aacute;scara de subred de la red (ej.: 255.255.255.0).</li>
+        </ul>
+        <p>Esto permite que el servidor sea accesible en la red y pueda brindar servicios correctamente.</p>
+        <img src="dhcp-http--img-step06.png" alt="Paso 6">
+    </div></li>
+    <li><div>
+        <h4>Active el servicio HTTP y cargue archivos</h4>
+        <p>En la pesta&ntilde;a <b>"Services"</b> seleccione <b>"HTTP"</b>. Aseg&uacute;rese de activar <b>HTTP</b> y <b>HTTPS</b> colocando ambos en <b>"ON"</b>.</p>
+        <p>
+            En el "File Manager" puede cargar los archivos necesarios utilizando los botones <b>"New File"</b> e <b>"Import"</b>.
+            <br><i>Nota: Cisco Packet Tracer no permite crear carpetas; todos los archivos deben ubicarse en el directorio principal del servidor.</i>
+        </p>
+        <img src="dhcp-http--img-step07.png" alt="Paso 7">
+    </div></li>
+</div>
+<div id="configuracion-pcs">
+    <h3>PCs</h3>
+    <li><div>
+        <h4>Configure la PCs para obtener IP mediante DHCP</h4>
+        <p>En cada computadora, vaya a <b>"Desktop"</b> &rarr; <b>"IP Configuration"</b>.</p>
+        <p>Seleccione <b>"DHCP"</b> para que el equipo solicite autom&aacute;ticamente una direcci&oacute;n IP.</p>
+        <p>Verifique que la PC reciba:</p>
+        <ul>
+            <li>Una IP dentro del rango asignado.</li>
+            <li>La m&aacute;scara de subred correcta.</li>
+            <li>La puerta de enlace configurada.</li>
+            <li>El DNS del servidor.</li>
+        </ul>
+        <img src="dhcp-http--img-step08.png" alt="Paso 8">
+    </div></li>
+</div>
+<div class="acceder-al-sitio">
+    <h3>Acceder al sitio</h3>
+    <li><div>
+        <h4>Acceda al sitio web desde las PCs</h4>
+        <p>En cada computadora, vaya a la pesta&ntilde;a <b>"Desktop"</b> &rarr; <b>"Web Browser"</b>.</p>
+        <p>En la barra de direcciones, ingrese la direcci&oacute;n IP del servidor HTTP (ej.: http://docs/).</p>
+        <p>Si todo est&aacute; configurado correctamente, deber&iacute;a ver la p&aacute;gina web alojada en el servidor HTTP.</p>
+        </p>
+        <img src="dhcp-http--img-step09.png" alt="Paso 9">
+    </div></li>
+</div>
+</ol>
+</div>
+<button onclick="history.back()">&larr; Volver</button>
+</body>
+</html>

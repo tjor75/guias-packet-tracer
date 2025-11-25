@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"></head>
+<body>
+<button onclick="history.back()">&larr; Volver</button>
+<h1>Gu&iacute;a para Configurar Access Points</h1>
+<p>En esta gu&iacute;a aprender&aacute;s a instalar un m&oacute;dulo inal&aacute;mbrico en una laptop y conectarte a un Access Point en Cisco Packet Tracer.</p>
+<div>
+<h2>&Iacute;ndice</h2>
+<ul>
+    <li><a href="#configuracion-basica">Configuraci&oacute;n b&aacute;sica de la red</a></li>
+    <li><a href="#configuracion-laptops">Laptops</a></li>
+</ul>
+</div>
+<div>
+<h2>Proceso</h2>
+<ol>
+<div id="configuracion-basica">
+    <h3>Configuraci&oacute;n b&aacute;sica de la red</h3>
+    <li><div>
+        <h4>Verificaci&oacute;n de la topolog&iacute;a y servicios de red</h4>
+        <p>La imagen muestra la topolog&iacute;a de la red, donde un Access Point est&aacute; conectado a un Switch. Las dos laptops intentar&aacute;n conectarse de forma inal&aacute;mbrica.</p>
+        <p><i>
+            Nota: Los servicios <b>DHCP</b> y <b>DNS</b> deben estar configurados previamente en los servidores correspondientes. Esta gu&iacute;a asume que esos servicios ya funcionan correctamente.
+            <br>Para m&aacute;s informaci&oacute;, siga la <a href="dhcp-http.html">gu&iacute;a para configurar DHCP + HTTP</a>.
+        </i></p>
+        <img src="ap--img-step01.png" alt="Paso 1">
+    </div></li>
+</div>
+<div id="configuracion-laptops">
+    <h3>Laptops</h3>
+    <li><div>
+        <h4>Abrir la configuraci&oacute;n f&iacute;sica de la laptop</h4>
+        <p>Haz clic en las laptops y abre la pestaña <b>Physical</b> para ver sus componentes internos.</p>
+    </div></li>
+    <li><div>
+        <h4>Apagar la laptop</h4>
+        <p>Antes de instalar un m&oacute;dulo inal&aacute;mbrico, apaga la computadora usando el interruptor <b>Power</b>.</p>
+        <img src="ap--img-step03.png" alt="Paso 3">
+    </div></li>
+    <li><div>
+        <h4>Retirar el m&oacute;dulo por defecto (si corresponde)</h4>
+        <p>Si la laptop tiene un m&oacute;dulo cableado preinstalado, qu&iacute;talo arrastr&aacute;ndolo fuera de la ranura.</p>
+        <img src="ap--img-step04.png" alt="Paso 4">
+    </div></li>
+    <li><div>
+        <h4>Instalar el m&oacute;dulo inal&aacute;mbrico</h4>
+        <p>Selecciona el m&oacute;dulo <b>"WPC300N"</b> en la columna <b>"MODULES"</b> y arr&aacute;stralo hacia la ranura PCI de la laptop.</p>
+        <img src="ap--img-step05.png" alt="Paso 5">
+    </div></li>
+    <li><div>
+        <h4>Encender la laptop</h4>
+        <p>Vuelve a encender la laptop usando el interruptor <b>Power</b>.</p>
+        <img src="ap--img-step06.png" alt="Paso 6">
+    </div></li>
+    <li><div>
+        <h4>Acceder a la configuraci&oacute;n inal&aacute;mbrica</h4>
+        <p>Cuando la laptop est&eacute; encendida:</p>
+        <ul>
+            <li>Ve a la pestaña <b>"Desktop"</b>.</li>
+            <li>Selecciona <b>"PC Wireless"</b>.</li>
+        </ul>
+        <img src="ap--img-step07.png" alt="Paso 7">
+    </div></li>
+    <li><div>
+        <h4>Conectarse a la red inal&aacute;mbrica</h4>
+        <p>En la ventana de <b>Wireless-N Notebook Adapter</b>:</p>
+        <ol>
+            <li>Aseg&uacute;rate de estar en la pestaña <b>Connect</b>.</li>
+            <li>Haz clic en <b>Refresh</b> si no aparecen redes.</li>
+            <li>Selecciona la red con SSID <b>Default</b>.</li>
+            <li>Haz clic en <b>Connect</b>.</li>
+        </ol>
+        <img src="ap--img-step08.png" alt="Paso 8">
+        <p>Una vez conectado, la laptop obtendr&aacute; una IP del servidor DHCP y la conexi&oacute;n quedar&aacute; establecida.</p>
+    </div></li>
+</div>
+</ol>
+<button onclick="history.back()">&larr; Volver</button>
+</body>
+</html>
